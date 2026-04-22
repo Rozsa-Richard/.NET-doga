@@ -1,2 +1,7 @@
 ﻿Api/node_modules
 ConsoleApp/.vs
+ConsoleApp/ConsoleApp/bin
+ConsoleApp/ConsoleApp/obj
+Dolgozat/.vs
+Dolgozat/Dolgozat/bin
+Dolgozat/Dolgozat/obj

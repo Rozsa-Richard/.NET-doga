@@ -1,6 +1,4 @@
-﻿
-using ConsoleApp;
-using System.Timers;
+﻿using ConsoleApp;
 
 var list = new List<Data>();
 var rows = File.ReadAllLines("f1.csv");
@@ -34,14 +32,11 @@ foreach (var item in lejaro)
 {
     Console.WriteLine($" {item.Name} ár: {item.Price} rendelés: {item.OrderDate} lejár: {item.ExpirationDate}");
 }
+Console.Write("Az összes prémium tagság ideje napokban: ");
+var osszes = list.Sum(item => item.ExpirationDate.DayNumber - item.OrderDate.DayNumber);
+Console.WriteLine(osszes);
 
-/*Console.WriteLine("Az összes prémium tagság ideje percben: ");
-var osszeg = list.Sum(a => a.ExpirationDate.CompareTo(a.OrderDate));
-foreach (var item in list)
-{
-    Console.WriteLine(;
-}
-Console.WriteLine(osszeg);*/
+Console.WriteLine("Átlagosan egy prémium tagság napig tartott: " +osszes/list.Count());
 
 Console.WriteLine("Melyik játékhoz mennyi prémium tagságot vásároltak: ");
 var bygames = list.GroupBy(a => a.Name);

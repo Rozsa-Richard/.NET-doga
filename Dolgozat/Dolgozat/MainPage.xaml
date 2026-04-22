@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Dolgozat.MainPage">
+
+    <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+        <Grid ColumnDefinitions="7*,3*" RowDefinitions="*">
+            <VerticalStackLayout Grid.Column="0" Grid.Row="0">
+                <ScrollView>
+                    <CollectionView x:Name="lista">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*,*,*,*,*,*">
+                                    <Label Grid.Column="0" Text="{Binding Name}"></Label>
+                                    <Label Grid.Column="1" Text="{Binding OrderDate}"></Label>
+                                    <Label Grid.Column="2" Text="{Binding ExpirationDate}"></Label>
+                                    <Label Grid.Column="3" Text="{Binding Price}"></Label>
+                                    <Button Text="Szerkesztés" Grid.Column="4" Clicked="ModifyButton"></Button>
+                                    <Button Text="Törlés" Grid.Column="5" Clicked="DeleteButton"></Button>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </ScrollView>
+            </VerticalStackLayout>
+            <VerticalStackLayout Grid.Column="1" Grid.Row="0">
+                
+                <Entry x:Name="nevmezo"></Entry>
+                <DatePicker x:Name="ordermezo"></DatePicker>
+                <DatePicker x:Name="lejarmezo"></DatePicker>
+                <Entry x:Name="armezo"></Entry>
+                <Button Text="Hozzáadás" Clicked="AddButton"></Button>
+            </VerticalStackLayout>
+        </Grid>
+    </VerticalStackLayout>
+
+</ContentPage>
